@@ -5,6 +5,7 @@ import { toast } from 'react-toastify' //! 02.Підлючення/виклик 
 
 import { PokemonInfoViewСontainer } from './PokemonInfoViewСontainer.jsx'
 import { PokemonInfoViewError } from './PokemonInfoViewError.jsx'
+import { PokemonInfoViewData} from './PokemonInfoViewData.jsx'
 
 import API from '@/services/pokemon-api.js'
 
@@ -72,7 +73,7 @@ export class PokemonInfoAndErrorsStateMachine22 extends Component {
       pokemonName, //! ім'я покемона
     } = this.props
 
-    const src = pokemon?.sprites.other['official-artwork'].front_default
+    // const src = pokemon?.sprites.other['official-artwork'].front_default
 
     console.log("----------------------------------------------")
     console.log("ℹ️props-> 🐷 Покемон-ім'я:", pokemonName)
@@ -121,8 +122,7 @@ export class PokemonInfoAndErrorsStateMachine22 extends Component {
     if (status === 'resolved') {
       return (
         <PokemonInfoViewСontainer title='Pokemon Info'>
-          <p className={css.pokemonName}><u><i>Покемон</i></u>: <b>{pokemon.name}</b></p>
-          <img src={src} alt={pokemon.name} />
+          <PokemonInfoViewData pokemon={pokemon}/>
         </PokemonInfoViewСontainer>
       )
     };

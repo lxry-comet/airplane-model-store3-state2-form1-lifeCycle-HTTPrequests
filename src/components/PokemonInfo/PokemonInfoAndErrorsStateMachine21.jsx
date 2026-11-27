@@ -4,6 +4,7 @@ import React, { Component } from "react"
 import { toast } from 'react-toastify' //! 02.Підлючення/виклик бібліотеки react-toastify
 
 import { PokemonInfoViewСontainer } from './PokemonInfoViewСontainer.jsx'
+import API from '@/services/pokemon-api.js'
 
 import css from "./PokemonInfo.module.css"
 
@@ -41,15 +42,16 @@ export class PokemonInfoAndErrorsStateMachine21 extends Component {
       //*: New
       this.setState({ status: 'pending' }) //! статус
       setTimeout(() => {
-        fetch(`https://pokeapi.co/api/v2/pokemon/${nextName}`)
+        // fetch(`https://pokeapi.co/api/v2/pokemon/${nextName}`)
 
-          // todo: Обробка помилок
-          .then(response => {
-            if (response.ok) {
-              return response.json()
-            };
-            return Promise.reject(new Error(`🚫Покемена з ім'ям «${nextName}» не існує`))
-          })
+        //   // todo: Обробка помилок
+        //   .then(response => {
+        //     if (response.ok) {
+        //       return response.json()
+        //     };
+        //     return Promise.reject(new Error(`🚫Покемена з ім'ям «${nextName}» не існує`))
+        //   })
+          API.fetchPokemon(nextName)
           .then(pokemon =>
             this.setState({
               pokemon,

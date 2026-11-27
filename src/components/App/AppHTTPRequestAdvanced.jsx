@@ -13,6 +13,7 @@ import { PokemonForm } from '@/components/Pokemon/PokemonForm.jsx'
 import {PokemonInfoAndErrors} from '@/components/PokemonInfo/PokemonInfoAndErrors.jsx'
 import {PokemonInfoAndErrorsStateMachine1} from '@/components/PokemonInfo/PokemonInfoAndErrorsStateMachine1.jsx'
 import {PokemonInfoAndErrorsStateMachine21} from '@/components/PokemonInfo/PokemonInfoAndErrorsStateMachine21.jsx'
+import {PokemonInfoAndErrorsStateMachine22} from '@/components/PokemonInfo/PokemonInfoAndErrorsStateMachine22.jsx'
 
 import { ToastContainer } from 'react-toastify'; //! 01.Підлючення бібліотеки react-toastify
 // https://www.npmjs.com/package/react-toasti
@@ -59,7 +60,8 @@ export class AppHTTPRequestAdvanced extends Component {
 					{/* <PokemonInfoAndErrorsStateMachine1 pokemonName={pokemonName} /> */}
 					
 {/* //! HTTP-запит + Розмітка + Обробка помилок + State Machine (чистий код) */}
-					<PokemonInfoAndErrorsStateMachine21 pokemonName={pokemonName} />
+					{/* <PokemonInfoAndErrorsStateMachine21 pokemonName={pokemonName} /> */}
+					<PokemonInfoAndErrorsStateMachine22 pokemonName={pokemonName} />
 
 
 					{/* //! 01.Підлючення бібліотеки react-toastify */}

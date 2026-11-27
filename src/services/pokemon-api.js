@@ -59,7 +59,7 @@ async function fetchPokemon(name) {
       console.log("🅰️xios==>❌error-404", error);
       throw new Error(`Покемена з ім'ям «${name}» не існує`);
     };
-    //! Помилка: 400
+    //! Помилка: 403
     if (error.response?.status === 403) {
       console.log("🅰️xios==>❌error-403:", error);
       throw new Error(`Сталася синтаксична помилка при введенні імені «${name}»`);

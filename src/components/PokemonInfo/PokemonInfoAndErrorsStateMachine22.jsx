@@ -4,6 +4,8 @@ import React, { Component } from "react"
 import { toast } from 'react-toastify' //! 02.Підлючення/виклик бібліотеки react-toastify
 
 import { PokemonInfoViewСontainer } from './PokemonInfoViewСontainer.jsx'
+import { PokemonInfoViewError } from './PokemonInfoViewError.jsx'
+
 import API from '@/services/pokemon-api.js'
 
 import css from "./PokemonInfo.module.css"
@@ -106,9 +108,12 @@ export class PokemonInfoAndErrorsStateMachine22 extends Component {
     //? rejected - відповідь на запит з помилкою
     if (status === 'rejected') {
       return (
-        <PokemonInfoViewСontainer title='Pokemon Info'>
-          <h2 className={css.pokemonInfoTitleError}>{error.message}</h2>
-        </PokemonInfoViewСontainer>
+      //   <PokemonInfoViewСontainer title='Pokemon Info'>
+      //     <h2 className={css.pokemonInfoTitleError}>{error.message}</h2>
+      //   </PokemonInfoViewСontainer>
+      <PokemonInfoViewСontainer title='Pokemon Info'>
+        <PokemonInfoViewError msgErr={error.message}/>
+      </PokemonInfoViewСontainer>
       )
     };
 

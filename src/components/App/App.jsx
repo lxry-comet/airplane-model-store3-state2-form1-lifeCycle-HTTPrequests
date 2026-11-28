@@ -10,6 +10,8 @@ import aircrafts from '@/json/aircrafts.json'
 // import planes from '@/json/planes.json'
 // import helicopters from '@/json/helicopters.json'
 
+
+
 import { Component } from 'react'
 
 // import PlanesList from '../PlanesList/PlanesList.jsx'
@@ -176,6 +178,14 @@ export class App extends Component {
 				showModal: false
 			})
 		}
+		//! Робимо http запит для aircrafts
+		setTimeout(() => {
+			fetch("http://localhost:3000/aircrafts")
+				.then(res => res.json())
+				.then(aircrafts => console.log("✈️✈️✈️ aircrafts:", aircrafts))
+				// .then(aircrafts => this.setState({aircrafts}))
+				// .finally(() => this.setState({ loading: false })); //! індикатор завантаження (лоадер) = false
+		}, 2000)//! імітуємо час завантаження даних
 	}
 
 	// * 3 При будь яких змінах властивості selectedButtonIdx, записуємо selectedButtonIdx у LocalStorage

@@ -58,7 +58,7 @@ export class PokemonInfoAndErrorsStateMachine22 extends Component {
               error,
               status: 'rejected', //! статус 
             }))
-      }, 2000)
+      }, 5000)
     }
   }
 

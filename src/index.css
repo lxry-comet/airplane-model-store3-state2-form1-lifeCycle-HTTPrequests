@@ -15,7 +15,9 @@ body {
   line-height: 1.5;
   /* background-color: #c5ffc369; */
   /* background-color: #25252525; */
-  background-color: #8ac1eb;
+  /* background-color: #8ac1eb; */
+  background-color: #e6e7e8;
+  
   scroll-behavior: smooth;
 }
 

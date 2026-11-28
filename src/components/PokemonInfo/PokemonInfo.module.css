@@ -23,3 +23,18 @@
 .pokemonName {
     font-size: x-large;
 }
+/*! Cпінер */
+.iconSpin {
+    margin-right: 10px;
+    color: #a95dff;
+    animation: iconSpin 2s infinite linear; /*! анімація іконки завантаження */
+}
+/*! Анімація іконки завантаження (cпінер) */
+@keyframes iconSpin {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(359deg);
+    }
+}

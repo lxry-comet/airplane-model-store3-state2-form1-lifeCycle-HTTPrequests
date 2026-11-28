@@ -6,6 +6,7 @@ import { toast } from 'react-toastify' //! 02.Підлючення/виклик 
 import { PokemonInfoViewСontainer } from './PokemonInfoViewСontainer.jsx'
 import { PokemonInfoViewError } from './PokemonInfoViewError.jsx'
 import { PokemonInfoViewData} from './PokemonInfoViewData.jsx'
+import { PokemonInfoViewPending} from './PokemonInfoViewPending.jsx'
 
 import API from '@/services/pokemon-api.js'
 
@@ -101,8 +102,7 @@ export class PokemonInfoAndErrorsStateMachine22 extends Component {
     if (status === 'pending') {
       return (
         <PokemonInfoViewСontainer title='Pokemon Info'>
-          <h2><u><i>Ви ввели ім'я покемона</i></u>: <b>{pokemonName}</b></h2>
-          <h2 className={css.pokemonInfoLoading}>Завантажуємо покемон...</h2>
+          <PokemonInfoViewPending pokemonName={pokemonName}/>
         </PokemonInfoViewСontainer>
       )
     };

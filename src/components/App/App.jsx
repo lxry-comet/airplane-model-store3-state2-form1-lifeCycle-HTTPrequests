@@ -4,11 +4,8 @@
 
 //* import '../../App.css'
 import '@/App.css'
-// import planes from '../../json/planes.json'
 
-import aircrafts from '@/json/aircrafts.json'
-// import planes from '@/json/planes.json'
-// import helicopters from '@/json/helicopters.json'
+// import aircrafts from '@/json/aircrafts.json'
 
 
 
@@ -31,17 +28,18 @@ import { FormIdentification } from '@/components/FormIdentification/FormIdentifi
 import { FormRegistration } from '@/components/FormRegistration/FormRegistration.jsx'
 
 
+
+
+
 //! Приклад початкового сортування на ім'я (за полем name.brief)
-const aircrafts2 = aircrafts //! Це не окрема копія, це копія за посиланям
+// const aircrafts2 = aircrafts //! Це не окрема копія, це копія за посиланям
 
 // const aircrafts2 = [...aircrafts]; //! Це окрема копія
-aircrafts2.sort((a, b) => a.name.brief.localeCompare(b.name.brief))
+// aircrafts2.sort((a, b) => a.name.brief.localeCompare(b.name.brief))
 
-// aircrafts.sort((a, b) =>
-//     a.name.brief.localeCompare(b.name.brief)
-// );
-console.log('🎯aircrafts', aircrafts)
-console.log('🎯aircrafts2', aircrafts2)
+
+// console.log('🎯aircrafts', aircrafts)
+// console.log('🎯aircrafts2', aircrafts2)
 //! Приклад початкового сортування за роком створення (за полем info.year)
 // aircrafts2.sort((a, b) => a.info.year - b.info.year);
 
@@ -51,21 +49,31 @@ console.log('++++++++++++++++++++++++++++++++++++++++++++++++++++')
 //! 1) відокремити "білих"(є в наявночті) від "чорних" (немає в наявності),
 //! 2) Білі скласти на початку, а чорні в кінець
 
-const white = aircrafts.filter(aircraft => aircraft.model.actualImages)
-const black = aircrafts.filter(aircraft => !aircraft.model.actualImages)
+// const white = aircrafts.filter(aircraft => aircraft.model.actualImages)
+// const black = aircrafts.filter(aircraft => !aircraft.model.actualImages)
 
-console.log('white', white)
-console.log('black', black)
+// console.log('white', white)
+// console.log('black', black)
 
-const aircraftsNew = [...white, ...black]
-console.log('⚡aircraftsNew', aircraftsNew)
+// const aircraftsNew = [...white, ...black]
+// console.log('⚡aircraftsNew', aircraftsNew)
 // aircrafts.splice(0, aircrafts.length);
 //? або
-aircrafts.length = 0
-aircrafts.push(...aircraftsNew)
-console.log('⚡aircrafts', aircrafts)
+// aircrafts.length = 0
+// aircrafts.push(...aircraftsNew)
+// console.log('⚡aircrafts', aircrafts)
 
 console.log('++++++++++++++++++++++++++++++++++++++++++++++++++++')
+
+//todo: [1] Підключення масиву об'єкті літаків з JSON-server
+//? [1.1] Робимо запит на JSON-server в componentDidMount 
+//? [1.2] Отримати результат запиту та записати його в state.aircraftsArray, state.aircraftsArrAfterFiltration, state.modelsSelectedScale 
+//? [1.3] Змінити початкові значення стейту:
+//? * aircraftsArray:[], 
+//? * aircraftsArrAfterFiltration:[], 
+//? * modelsSelectedScale:[]
+
+
 export class App extends Component {
 	// ! План створення кошику:
 	// * [1] Отримати реакцію на кнопку "Додати до кошику" (onClick)
@@ -77,55 +85,24 @@ export class App extends Component {
 	// * [6] При натисканы на кнопку кошиу, відбувається рендер масиву обраних елементів
 
 	state = {
-		aircraftsArray: aircrafts,
-
+		// aircraftsArray: aircrafts,
+		aircraftsArray: [],   //? New
 		aircraftTitle: 'Магазин моделей літаків та вертольотів',
 		activeButton: 'allButton',
 		bgColor: 'white',
 		aircraftId: null, //! "id" обраного елемента
 		indicesSelectedModels: [], //! масив індексів обраних моделей
-		// indicesSelectedModels: JSON.parse(localStorage.getItem('indicesSelectedModels')) || [],
-
+		
 		inputSearchValue: '', //! значення inputSearch
 		radioButtonValue: 'brief', //! значення радіо-кнопки
-		aircraftsArrAfterFiltration: aircrafts, //! дубльоване значення aircraftsArr після фільтрації
-		modelsSelectedScale: aircrafts, //! масив моделей обраного масштабу
+		// aircraftsArrAfterFiltration: aircrafts, //! дубльоване значення aircraftsArr після фільтрації
+		aircraftsArrAfterFiltration: [], //? New
+		// modelsSelectedScale: aircrafts, //! масив моделей обраного масштабу
+		modelsSelectedScale: [], //? New
 		//! Властивості для кристувачів
 		showModal: true, //! контроль відкриття/закриття модального вікна
 
 		modelScale: "all",
-		//! масив з даними користувачів
-		// users: [
-		// 	{
-		// 		"userName": "User1",
-		// 		"userEmail": "user1@gmail.com",
-		// 		"userPassword": "u1",
-		// 		"userExperience": "",
-		// 		"userAge": "",
-		// 	},
-		// 	{
-		// 		"userName": "User2",
-		// 		"userEmail": "user2@gmail.com",
-		// 		"userPassword": "u2",
-		// 		"userExperience": "master",
-		// 		"userAge": "26-35",
-		// 	},
-		// 	{
-		// 		"userName": "User3",
-		// 		"userEmail": "user3@gmail.com",
-		// 		"userPassword": "u3",
-		// 		"userExperience": "",
-		// 		"userAge": "",
-		// 	}
-		// ],
-		//! 🗣 активний (авторизований) користувач
-		// activeUser:
-		// 	{
-		// 		"userName": "User1",
-		// 		"userEmail": "user1@gmail.com",
-		// 		"userPassword": "u1",
-		// 		"userExperience": "",
-		// 		"userAge": "",}, 
 
 		users: JSON.parse(localStorage.getItem("users")) || [],
 		activeUser: null,
@@ -139,7 +116,6 @@ export class App extends Component {
 		//*Ініціалізація indicesSelectedModels
 		const inicialIndicesSelectedModels = JSON.parse(localStorage.getItem('indicesSelectedModels'))
 		if (inicialIndicesSelectedModels) {
-			// localStorage.setItem('indicesSelectedModels', JSON.stringify([]))
 			this.setState({
 				indicesSelectedModels: inicialIndicesSelectedModels
 			})
@@ -182,8 +158,12 @@ export class App extends Component {
 		setTimeout(() => {
 			fetch("http://localhost:3000/aircrafts")
 				.then(res => res.json())
-				.then(aircrafts => console.log("✈️✈️✈️ aircrafts:", aircrafts))
-				// .then(aircrafts => this.setState({aircrafts}))
+				// .then(aircrafts => console.log("✈️✈️✈️ aircrafts:", aircrafts))
+				.then(aircrafts => this.setState({
+					aircraftsArray:aircrafts, 
+					aircraftsArrAfterFiltration:aircrafts, 
+					modelsSelectedScale:aircrafts
+				}))
 				// .finally(() => this.setState({ loading: false })); //! індикатор завантаження (лоадер) = false
 		}, 2000)//! імітуємо час завантаження даних
 	}
@@ -858,7 +838,8 @@ export class App extends Component {
 				/>
 
 				<ScaleSelection
-					aircrafts={aircrafts}
+					// aircrafts={aircrafts}
+					aircrafts={aircraftsArray}
 					onGetModelsSelectedScale={this.getModelsSelectedScale}
 					isCartButtonOn={activeButton}
 					onInitialScale={modelScale}

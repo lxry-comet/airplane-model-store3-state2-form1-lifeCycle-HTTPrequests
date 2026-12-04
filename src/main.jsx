@@ -22,7 +22,7 @@ import {
 
 
 createRoot(document.getElementById('root')).render(
-	<StrictMode>
+	// <StrictMode>
 		<BrowserRouter basename='/airplane-model-store3-state2-form1-lifeCycle-HTTPrequests'>
         <App />
         {/* <AppColorBox />  */}
@@ -36,5 +36,5 @@ createRoot(document.getElementById('root')).render(
         {/* <AppHTTPRequestBasics/> */}
         {/* <AppHTTPRequestAdvanced/> */}
 		</BrowserRouter>
-	</StrictMode>
+	// </StrictMode>
 )

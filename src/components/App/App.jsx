@@ -72,6 +72,7 @@ console.log('++++++++++++++++++++++++++++++++++++++++++++++++++++')
 //? * aircraftsArray:[], 
 //? * aircraftsArrAfterFiltration:[], 
 //? * modelsSelectedScale:[]
+//? [1.4] Змінити логіки роботи scaleSelection (result)
 
 
 export class App extends Component {
@@ -493,6 +494,7 @@ export class App extends Component {
 	}
 	getModelsSelectedScale = (modelsScale, value) => {
 		console.log("📗Масив моделей обраного масштабу :", modelsScale)
+		console.log("🔸value🔸 :", value)
 		// this.setState({
 		// 	modelsSelectedScale: modelsScale,
 		// 	aircraftsArray: modelsScale.filter(item => item.aircraftType === 'plane'),
@@ -502,7 +504,8 @@ export class App extends Component {
 
 		console.log("🌐 Кнопка фільтра: ", this.state.activeButton)
 		//! В залежості від значення this.state.activeButton, створюємо 4 різних зеачення aircraftsArray Ta aircraftsArrayAfterFiltration
-		let result = [] //? масив
+		// let result = [] //? масив
+		
 		switch (this.state.activeButton) {
 			case 'allButton':
 				result = modelsScale
@@ -519,6 +522,7 @@ export class App extends Component {
 			default:
 				result = []
 		}
+		console.log('🔸result🔸', result)
 		this.setState({
 			modelsSelectedScale: modelsScale,
 			aircraftsArray: result,
@@ -839,7 +843,7 @@ export class App extends Component {
 
 				<ScaleSelection
 					// aircrafts={aircrafts}
-					aircrafts={aircraftsArray}
+					aircrafts={aircraftsArray} //? New
 					onGetModelsSelectedScale={this.getModelsSelectedScale}
 					isCartButtonOn={activeButton}
 					onInitialScale={modelScale}

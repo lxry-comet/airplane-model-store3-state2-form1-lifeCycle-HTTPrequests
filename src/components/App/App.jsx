@@ -87,6 +87,7 @@ export class App extends Component {
 
 	state = {
 		// aircraftsArray: aircrafts,
+		aircrafts: [], //? початковий масив aircrafts з json-server
 		aircraftsArray: [],   //? New
 		aircraftTitle: 'Магазин моделей літаків та вертольотів',
 		activeButton: 'allButton',
@@ -161,6 +162,7 @@ export class App extends Component {
 				.then(res => res.json())
 				// .then(aircrafts => console.log("✈️✈️✈️ aircrafts:", aircrafts))
 				.then(aircrafts => this.setState({
+					aircrafts:aircrafts,
 					aircraftsArray:aircrafts, 
 					aircraftsArrAfterFiltration:aircrafts, 
 					modelsSelectedScale:aircrafts
@@ -504,8 +506,8 @@ export class App extends Component {
 
 		console.log("🌐 Кнопка фільтра: ", this.state.activeButton)
 		//! В залежості від значення this.state.activeButton, створюємо 4 різних зеачення aircraftsArray Ta aircraftsArrayAfterFiltration
-		// let result = [] //? масив
 		
+		let result = [] //? масив
 		switch (this.state.activeButton) {
 			case 'allButton':
 				result = modelsScale
@@ -692,6 +694,7 @@ export class App extends Component {
 	render() {
 		//! [1] Блок диструктуризації props та state
 		const {
+			aircrafts,
 			aircraftsArray, // aircrafts,
 			aircraftTitle, // 'Магазин моделей літаків та вертольотів',
 			activeButton, // 'allButton',
@@ -843,7 +846,7 @@ export class App extends Component {
 
 				<ScaleSelection
 					// aircrafts={aircrafts}
-					aircrafts={aircraftsArray} //? New
+					aircrafts={aircrafts} //? New
 					onGetModelsSelectedScale={this.getModelsSelectedScale}
 					isCartButtonOn={activeButton}
 					onInitialScale={modelScale}

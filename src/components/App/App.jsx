@@ -7,7 +7,7 @@ import '@/App.css'
 
 // import aircrafts from '@/json/aircrafts.json'
 import { fetchAircrafts, fetchUsersAircrafts } from '@/services'
-
+import {aircraftsSort} from '@/utils'
 
 import { Component } from 'react'
 
@@ -76,6 +76,8 @@ console.log('++++++++++++++++++++++++++++++++++++++++++++++++++++')
 //? [1.4] Змінити логіки роботи scaleSelection (result)
 //? [1.5] Змінити логіки роботи scaleSelection (result)
 
+//! Cтворює Promise для імітації затримки HTTP-запитів, який стане fulfilled через (ms) мс
+const delay = (ms) => new Promise(resolve => setTimeout(resolve, ms));
 
 export class App extends Component {
 	// ! План створення кошику:
@@ -126,13 +128,18 @@ export class App extends Component {
 			fetchAircrafts(),
 			fetchUsersAircrafts(),
 		])
-			console.log("⚡aircrafts⚡", aircrafts)
+		const filtredAircrafts = aircraftsSort(aircrafts)
+			console.log("⚡aircrafts⚡", filtredAircrafts)
 			console.log("⚡users⚡", users)
+
+			//! Штучно затримуємо відображення результату на 2 секунди
+      await delay(2000);
+
 			this.setState({
-				aircrafts,
-				aircraftsArray:aircrafts, 
-				aircraftsArrAfterFiltration:aircrafts, 
-				modelsSelectedScale:aircrafts,
+				aircrafts:filtredAircrafts,
+				aircraftsArray:filtredAircrafts, 
+				aircraftsArrAfterFiltration:filtredAircrafts, 
+				modelsSelectedScale:filtredAircrafts,
 
 				users
 			})

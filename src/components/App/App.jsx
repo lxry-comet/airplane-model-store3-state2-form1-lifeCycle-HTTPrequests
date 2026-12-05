@@ -6,7 +6,7 @@
 import '@/App.css'
 
 // import aircrafts from '@/json/aircrafts.json'
-
+import { fetchAircrafts, fetchUsersAircrafts } from '@/services'
 
 
 import { Component } from 'react'
@@ -66,13 +66,15 @@ console.log('++++++++++++++++++++++++++++++++++++++++++++++++++++')
 console.log('++++++++++++++++++++++++++++++++++++++++++++++++++++')
 
 //todo: [1] Підключення масиву об'єкті літаків з JSON-server
+//? [1.0] Створити нову властивість state.aircrafts, в якій ми будемо тримати не змінний масив всіх aircrafts 
 //? [1.1] Робимо запит на JSON-server в componentDidMount 
-//? [1.2] Отримати результат запиту та записати його в state.aircraftsArray, state.aircraftsArrAfterFiltration, state.modelsSelectedScale 
+//? [1.2] Отримати результат запиту та записати його в state.aircraftsArray, state.aircraftsArrAfterFiltration, state.modelsSelectedScale, state.aircrafts
 //? [1.3] Змінити початкові значення стейту:
 //? * aircraftsArray:[], 
 //? * aircraftsArrAfterFiltration:[], 
 //? * modelsSelectedScale:[]
 //? [1.4] Змінити логіки роботи scaleSelection (result)
+//? [1.5] Змінити логіки роботи scaleSelection (result)
 
 
 export class App extends Component {
@@ -94,7 +96,7 @@ export class App extends Component {
 		bgColor: 'white',
 		aircraftId: null, //! "id" обраного елемента
 		indicesSelectedModels: [], //! масив індексів обраних моделей
-		
+
 		inputSearchValue: '', //! значення inputSearch
 		radioButtonValue: 'brief', //! значення радіо-кнопки
 		// aircraftsArrAfterFiltration: aircrafts, //! дубльоване значення aircraftsArr після фільтрації
@@ -106,12 +108,41 @@ export class App extends Component {
 
 		modelScale: "all",
 
-		users: JSON.parse(localStorage.getItem("users")) || [],
+		// users: JSON.parse(localStorage.getItem("users")) || [],
+		users: [], //?New
 		activeUser: null,
 		activeUserId: null, //! #️⃣🗣 індекс Активного (авторизованого) користувача
 		modalType: "",  //! 🧾 індикатор типу модального вікна
+
+		error: null,
 	}
 
+	//? ❗️ Для componentDidMount:
+  //? Вся логіка початкового завантаження знаходитьсяу окремому методі: loadInitialData
+  //? Робимо два HTTP-запита на json-server: "http://localhost:3000/aircrafts" і "http://localhost:3000/usersAircrafts"
+	loadInitialData = async () => {
+		try{
+		const [aircrafts, users] = await Promise.all([
+			fetchAircrafts(),
+			fetchUsersAircrafts(),
+		])
+			console.log("⚡aircrafts⚡", aircrafts)
+			console.log("⚡users⚡", users)
+			this.setState({
+				aircrafts,
+				aircraftsArray:aircrafts, 
+				aircraftsArrAfterFiltration:aircrafts, 
+				modelsSelectedScale:aircrafts,
+
+				users
+			})
+		}catch (error) {
+      console.log("❌", error);
+      this.setState({
+        error, //todo: var.2
+      });
+    }
+	}
 	// * 2 При першому завантажені якщо нічого не має  у властивість стейту, то створюємо пустий масив який записуємо у LocalStorage
 	componentDidMount() {
 		console.log('Спрацював componentDidMount')
@@ -133,22 +164,22 @@ export class App extends Component {
 		console.log("componentDidMount🗣_❗️users:", users)
 
 		//! Шукаємо активного користувача
-		const activeUser = 
-		users
-		? 
-		users.find(user => user.isActive === true)
-		:
-		null
+		const activeUser =
+			users
+				?
+				users.find(user => user.isActive === true)
+				:
+				null
 		console.log("componentDidMount🗣_❗️❗️❗️Активний(авторизований) користувач:", activeUser)
 
 		//! Беремо users, шукаємо індекс елемента в якому властивість isActive має значення true 
-		const activeUserId = 
-		users
-		?
-		users.findIndex(user => user.isActive === true)
-		:
-		null
-		
+		const activeUserId =
+			users
+				?
+				users.findIndex(user => user.isActive === true)
+				:
+				null
+
 		if (activeUser) {
 			this.setState({
 				activeUser,
@@ -157,18 +188,19 @@ export class App extends Component {
 			})
 		}
 		//! Робимо http запит для aircrafts
-		setTimeout(() => {
-			fetch("http://localhost:3000/aircrafts")
-				.then(res => res.json())
-				// .then(aircrafts => console.log("✈️✈️✈️ aircrafts:", aircrafts))
-				.then(aircrafts => this.setState({
-					aircrafts:aircrafts,
-					aircraftsArray:aircrafts, 
-					aircraftsArrAfterFiltration:aircrafts, 
-					modelsSelectedScale:aircrafts
-				}))
-				// .finally(() => this.setState({ loading: false })); //! індикатор завантаження (лоадер) = false
-		}, 2000)//! імітуємо час завантаження даних
+		// setTimeout(() => {
+		// 		fetch("http://localhost:3000/aircrafts")
+		// 			.then(res => res.json())
+		// 			// .then(aircrafts => console.log("✈️✈️✈️ aircrafts:", aircrafts))
+		// 			.then(aircrafts => this.setState({
+		// 				aircrafts:aircrafts,
+		// 				aircraftsArray:aircrafts, 
+		// 				aircraftsArrAfterFiltration:aircrafts, 
+		// 				modelsSelectedScale:aircrafts
+		// 			}))
+		// 			// .finally(() => this.setState({ loading: false })); //! індикатор завантаження (лоадер) = false
+		// 	}, 2000)//! імітуємо час завантаження даних
+		this.loadInitialData()
 	}
 
 	// * 3 При будь яких змінах властивості selectedButtonIdx, записуємо selectedButtonIdx у LocalStorage
@@ -484,7 +516,7 @@ export class App extends Component {
 			//? indicesSelectedModels:  result.map(item => item.id)
 
 			//todo: Var [2]
-			
+
 		})
 	}
 	getRadioButtonValue = value => {
@@ -506,7 +538,7 @@ export class App extends Component {
 
 		console.log("🌐 Кнопка фільтра: ", this.state.activeButton)
 		//! В залежості від значення this.state.activeButton, створюємо 4 різних зеачення aircraftsArray Ta aircraftsArrayAfterFiltration
-		
+
 		let result = [] //? масив
 		switch (this.state.activeButton) {
 			case 'allButton':
@@ -594,9 +626,9 @@ export class App extends Component {
 		// 		users: [...prevState.users, user]
 		// 	}
 		// })
-		this.initialState();
-		this.windowSrollTo();
-		
+		this.initialState()
+		this.windowSrollTo()
+
 	}
 
 	//! Вхід в обліковий запис
@@ -635,8 +667,8 @@ export class App extends Component {
 		})
 		//![7]
 		localStorage.setItem("indicesSelectedModels", JSON.stringify(indicesSelectedModels))
-		this.initialState();
-		this.windowSrollTo();
+		this.initialState()
+		this.windowSrollTo()
 	}
 
 
@@ -663,25 +695,25 @@ export class App extends Component {
 			indicesSelectedModels: [],
 			showModal: true //✅
 		})
-		this.initialState();
-		this.windowSrollTo();
+		this.initialState()
+		this.windowSrollTo()
 	}
-//! скидання застосунку в початковий стан
-  initialState = () => {
-	  this.setState({
+	//! скидання застосунку в початковий стан
+	initialState = () => {
+		this.setState({
 			aircraftsArray: aircrafts,
-		  aircraftTitle: 'Магазин моделей літаків та вертольотів',
+			aircraftTitle: 'Магазин моделей літаків та вертольотів',
 			activeButton: 'allButton',
 			bgColor: 'white',
 			inputSearchValue: '',
 			radioButtonValue: 'brief',
 			aircraftsArrAfterFiltration: aircrafts,
-			modelsSelectedScale: aircrafts, 
+			modelsSelectedScale: aircrafts,
 			modelScale: "all"
 		})
-  }
+	}
 
-	
+
 	//! Прокрутити сторінку вгору
 	windowSrollTo = () => {
 		window.scrollTo({
@@ -740,9 +772,9 @@ export class App extends Component {
 			.reduce((previousValue, number) => {
 				return previousValue + number
 			}, 0)
-			
-			//todo: Var [1]
-// * Обчислення масиву обраних моделей
+
+		//todo: Var [1]
+		// * Обчислення масиву обраних моделей
 		// const selectedModels = indicesSelectedModels.flatMap(id =>
 		// 	aircrafts.filter(element => element.id === id)
 		// )
@@ -750,10 +782,10 @@ export class App extends Component {
 		//todo: Var [2]
 		// коли активна кнопка кошик, то selectedModels = result
 		// інакше selectedModels = indicesSelectedModels.flatMap(id =>aircrafts.filter(element => element.id === id)
-		const selectedModels = 
+		const selectedModels =
 			activeButton === 'cartButton'
-			? aircraftsArray
-			: indicesSelectedModels.flatMap(id =>aircrafts.filter(element => element.id === id))
+				? aircraftsArray
+				: indicesSelectedModels.flatMap(id => aircrafts.filter(element => element.id === id))
 
 		const totalModels = selectedModels
 			.map(
@@ -792,8 +824,8 @@ export class App extends Component {
 		console.log('radioButtonValue (✅Sort): ', radioButtonValue)
 
 		console.log("🔸🔸🔸modelsSelectedScale: ", modelsSelectedScale)
-		
-		console.log("Початковий масштаб моделі в ScaleSelection:", modelScale);
+
+		console.log("Початковий масштаб моделі в ScaleSelection:", modelScale)
 		console.log("🌀 Контроль відкриття/закриття модального вікна:", showModal)
 
 		console.log("👨‍👩‍👦‍👦 Масив з даними користувачів:", users)

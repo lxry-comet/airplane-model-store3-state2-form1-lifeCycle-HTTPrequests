@@ -135,7 +135,7 @@ export class App extends Component {
 			console.log("⚡users⚡", users)
 
 			//! Штучно затримуємо відображення результату на 2 секунди
-      await delay(2000);
+      await delay(5000);
 
 			this.setState({
 				aircrafts:filtredAircrafts,
@@ -753,7 +753,8 @@ export class App extends Component {
 			activeUser,
 			activeUserId,
 			modalType,
-			error
+			error,
+			loader
 		} = this.state
 
 		//! [2] Блок обчислювальних дaних
@@ -846,6 +847,8 @@ export class App extends Component {
 		console.log("🧾 Індикатор типу модального вікна:", modalType)
 
 		console.log("⚠️ Індикатор помилки:", error)
+
+		console.log("⏳ Індикатор завантаження (лоадер):", loader);
 
 		console.log("=========================================================")
 		return (
@@ -949,6 +952,7 @@ export class App extends Component {
 						inputSearchValue={inputSearchValue}
 						radioButtonValueApp={radioButtonValue}
 						aircraftError={error}
+						loader={loader}
 					/>
 				</Section>
 			</>

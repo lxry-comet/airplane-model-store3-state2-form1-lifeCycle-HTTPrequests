@@ -18,10 +18,16 @@ function PlanesList({
 	highlightTextProtection,
 	inputSearchValue,
 	radioButtonValueApp,
-	aircraftError
+	aircraftError,
+	loader
 }) {
 
 	// ! Якщо ми не в кошику то <h2 className={css.invitation}>Нічого не знайдено... ☹️</h2> Якщо в кошику і не має товару то <h2 className={css.invitation}>Додайте товар до кошику... 😉</h2>
+	if (loader){
+		return (
+			<h2 className={css.invitation}>⏳Завантажуємо...</h2>
+		)
+	}
 	if (!aircraftError) {
 		return (
 			<>
@@ -68,11 +74,14 @@ function PlanesList({
 				}
 			</>
 		)
-	} else {
+	} 
+	
+	if (aircraftError) {
 		return (
 			<h2 className={css.invitation}>{aircraftError.message}</h2>
 		)
 	}
+	
 }
 
 PlanesList.propTypes = {

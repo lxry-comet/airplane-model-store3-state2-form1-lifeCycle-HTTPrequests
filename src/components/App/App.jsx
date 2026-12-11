@@ -26,6 +26,7 @@ import { ModalRegistrationIdentification } from '@/components/ModalRegistrationI
 import { FormChoiceRegistrationOrIdentification } from '@/components/FormChoiceRegistrationOrIdentification/FormChoiceRegistrationOrIdentification.jsx'
 import { FormIdentification } from '@/components/FormIdentification/FormIdentification.jsx'
 import { FormRegistration } from '@/components/FormRegistration/FormRegistration.jsx'
+import { set } from 'date-fns'
 
 
 
@@ -115,14 +116,15 @@ export class App extends Component {
 		activeUser: null,
 		activeUserId: null, //! #️⃣🗣 індекс Активного (авторизованого) користувача
 		modalType: "",  //! 🧾 індикатор типу модального вікна
-
 		error: null,
+		loader:false
 	}
 
 	//? ❗️ Для componentDidMount:
   //? Вся логіка початкового завантаження знаходитьсяу окремому методі: loadInitialData
   //? Робимо два HTTP-запита на json-server: "http://localhost:3000/aircrafts" і "http://localhost:3000/usersAircrafts"
 	loadInitialData = async () => {
+		this.setState({loader:true})
 		try{
 		const [aircrafts, users] = await Promise.all([
 			fetchAircrafts(),
@@ -141,7 +143,8 @@ export class App extends Component {
 				aircraftsArrAfterFiltration:filtredAircrafts, 
 				modelsSelectedScale:filtredAircrafts,
 
-				users
+				users,
+				loader:false
 			})
 		}catch (error) {
       console.log("❌", error);

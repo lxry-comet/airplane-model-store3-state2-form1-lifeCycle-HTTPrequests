@@ -17,57 +17,62 @@ function PlanesList({
 	searchInputList,
 	highlightTextProtection,
 	inputSearchValue,
-	radioButtonValueApp
-
+	radioButtonValueApp,
+	aircraftError
 }) {
-			
-	// ! Якщо ми не в кошику то <h2 className={css.invitation}>Нічого не знайдено... ☹️</h2> Якщо в кошику і не має товару то <h2 className={css.invitation}>Додайте товар до кошику... 😉</h2>
-	return (
-		<>
-			{ items.length 
-			? 
-				<ul className={css.list}>
-					{items.map(item => (
-						<li
-							// className={getBgColor(item.info.year)}
-							className={css[getBgColor(item.info.year)]}
-							key={item.id}
-						>
-							<Planes
-								aircraftId={item.id}
-								bgCardTitle={item.aircraftType}
-								urlMain={item.url.main}
-								urlPromotional={item.url.promotional}
-								urlActual={item.model.actualImages}
-								urlActualFull={item.model.actualFullImages}
-								nameBrief={item.name.brief}
-								nameFull={item.name.full}
-								modalColorPrice={item.model.colorsPrice}
-								nickname={item.name.nickname}
-								year={item.info.year}
-								countries={item.info.countries}
-								type={item.info.type}
-								price={item.info.price}
-								description={item.info.description}
-								start={item.manufacturing.start}
-								end={item.manufacturing.end}
-								onActiveId={onActiveId}
-								indicesSelectedModels={indicesSelectedModels}
-								// highlightTextProtection={highlightTextProtection}
-								inputSearchValue={inputSearchValue}
-								radioButtonValuePlanesList={radioButtonValueApp}
 
-							/>
-						</li>
-					))}
-				</ul>
-			: 
-				aircraftTitle === "Кошик" 
-				? <h2 className={css.invitation}>Додайте товар до кошику... 😉</h2>
-				: <h2 className={css.invitation}>Нічого не знайдено... ☹️</h2> 
-}
-		</>
-	)
+	// ! Якщо ми не в кошику то <h2 className={css.invitation}>Нічого не знайдено... ☹️</h2> Якщо в кошику і не має товару то <h2 className={css.invitation}>Додайте товар до кошику... 😉</h2>
+	if (!aircraftError) {
+		return (
+			<>
+				{items.length
+					?
+					<ul className={css.list}>
+						{items.map(item => (
+							<li
+								// className={getBgColor(item.info.year)}
+								className={css[getBgColor(item.info.year)]}
+								key={item.id}
+							>
+								<Planes
+									aircraftId={item.id}
+									bgCardTitle={item.aircraftType}
+									urlMain={item.url.main}
+									urlPromotional={item.url.promotional}
+									urlActual={item.model.actualImages}
+									urlActualFull={item.model.actualFullImages}
+									nameBrief={item.name.brief}
+									nameFull={item.name.full}
+									modalColorPrice={item.model.colorsPrice}
+									nickname={item.name.nickname}
+									year={item.info.year}
+									countries={item.info.countries}
+									type={item.info.type}
+									price={item.info.price}
+									description={item.info.description}
+									start={item.manufacturing.start}
+									end={item.manufacturing.end}
+									onActiveId={onActiveId}
+									indicesSelectedModels={indicesSelectedModels}
+									// highlightTextProtection={highlightTextProtection}
+									inputSearchValue={inputSearchValue}
+									radioButtonValuePlanesList={radioButtonValueApp}
+								/>
+							</li>
+						))}
+					</ul>
+					:
+					aircraftTitle === "Кошик"
+						? <h2 className={css.invitation}>Додайте товар до кошику... 😉</h2>
+						: <h2 className={css.invitation}>Нічого не знайдено... ☹️</h2>
+				}
+			</>
+		)
+	} else {
+		return (
+			<h2 className={css.invitation}>{aircraftError.message}</h2>
+		)
+	}
 }
 
 PlanesList.propTypes = {

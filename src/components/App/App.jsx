@@ -286,7 +286,7 @@ export class App extends Component {
 	planeFiltration = () => {
 		console.log('planeFiltration')
 
-		// const planesArray = aircrafts.filter(item => item.aircraftType === 'plane')
+		// const planesArray = this.state.aircrafts.filter(item => item.aircraftType === 'plane')
 		const planesArray = this.state.modelsSelectedScale.filter(item => item.aircraftType === 'plane')
 
 		console.log('planesArray', planesArray)
@@ -346,7 +346,7 @@ export class App extends Component {
 	}
 	cartFiltration = () => {
 		const selectedModels = this.state.indicesSelectedModels.flatMap(id =>
-			aircrafts.filter(element => element.id === id)
+			this.state.aircrafts.filter(element => element.id === id)
 		)
 
 		//? Коли натиснута кнопка кошик, aircraftsArray треба замінити з aircrafts на selectedModels
@@ -362,7 +362,7 @@ export class App extends Component {
 			activeButton: 'cartButton',
 			bgColor: '#ff991c91',
 			aircraftsArrAfterFiltration: this.state.indicesSelectedModels.flatMap(
-				id => aircrafts.filter(element => element.id === id)
+				id => this.state.aircrafts.filter(element => element.id === id)
 			),
 			radioButtonValue: 'brief'
 		})
@@ -749,7 +749,8 @@ export class App extends Component {
 			users,
 			activeUser,
 			activeUserId,
-			modalType
+			modalType,
+			error
 		} = this.state
 
 		//! [2] Блок обчислювальних дaних
@@ -757,7 +758,7 @@ export class App extends Component {
 		const numberOfSelectedModels = indicesSelectedModels.length
 
 		//* логіка пошуку літаків згідно даних з інпуту
-		// const searchInputList = aircrafts.filter(
+		// const searchInputList = this.state.aircrafts.filter(
 		// 	item => item.name.brief.toLowerCase()
 		// 	.startsWith(inputSearchValue.toLowerCase().trim())
 		// );
@@ -783,16 +784,16 @@ export class App extends Component {
 		//todo: Var [1]
 		// * Обчислення масиву обраних моделей
 		// const selectedModels = indicesSelectedModels.flatMap(id =>
-		// 	aircrafts.filter(element => element.id === id)
+		// 	this.state.aircrafts.filter(element => element.id === id)
 		// )
 
 		//todo: Var [2]
 		// коли активна кнопка кошик, то selectedModels = result
-		// інакше selectedModels = indicesSelectedModels.flatMap(id =>aircrafts.filter(element => element.id === id)
+		// інакше selectedModels = indicesSelectedModels.flatMap(id =>this.state.aircrafts.filter(element => element.id === id)
 		const selectedModels =
 			activeButton === 'cartButton'
 				? aircraftsArray
-				: indicesSelectedModels.flatMap(id => aircrafts.filter(element => element.id === id))
+				: indicesSelectedModels.flatMap(id => this.state.aircrafts.filter(element => element.id === id))
 
 		const totalModels = selectedModels
 			.map(
@@ -840,6 +841,9 @@ export class App extends Component {
 		console.log("#️⃣🗣 Індекс Активного(авторизованого) користувача", activeUserId)
 
 		console.log("🧾 Індикатор типу модального вікна:", modalType)
+
+		console.log("⚠️ Індикатор помилки:", error)
+
 		console.log("=========================================================")
 		return (
 			<>
@@ -923,7 +927,7 @@ export class App extends Component {
 						// 	: aircraftsArray
 						// }
 
-						// itemsCart={this.state.indicesSelectedModels.flatMap((id) => aircrafts.filter((element) => element.id === id))}
+						// itemsCart={this.state.indicesSelectedModels.flatMap((id) => this.state.aircrafts.filter((element) => element.id === id))}
 
 						// ! перевірити кількість обраних моделей в  numberOfSelectedModels, якщо він === 0 то title === "Кошик пустий" і ul не ренберемо, а якщо numberOfSelectedModels є хочаб 1 обрана модель то тоді title === "Кошик" і ul ренберемо
 
@@ -941,7 +945,7 @@ export class App extends Component {
 						// highlightTextProtection={this.highlightTextProtection}
 						inputSearchValue={inputSearchValue}
 						radioButtonValueApp={radioButtonValue}
-
+						aircraftError={error}
 					/>
 				</Section>
 			</>

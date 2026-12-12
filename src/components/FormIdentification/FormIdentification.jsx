@@ -18,10 +18,9 @@ export class FormIdentification extends Component {
 //? Метод-обгортка для отримання даних за допомогою колбек функції fetchData (вже є в import)
 //? Метод отримуєння масив користувачів users з json-server: "http://localhost:3000/usersAircrafts"
 
-loadData = async () => {
+loadData = async (fetchData) => {
 		try{
-		const users = fetchUsersAircrafts()
-		return users;
+		return fetchData()
 		}catch (error) {
 			console.log("❌", error);
 			this.setState({
@@ -46,7 +45,7 @@ loadData = async () => {
 
 		// const {users} = this.props
 		// const users = JSON.parse(localStorage.getItem("users"))
-		const users = await this.loadData() //? відповідь на запит з JSON-SERVER
+		const users = await this.loadData(fetchUsersAircrafts) //? відповідь на запит з JSON-SERVER
 		console.log("🔸👨‍👩‍👦‍👦Users: ", users)
 		const isEmail = users.some(user => user.userEmail === userEmail);
 		console.log("📩Такий Email є в db?:", isEmail);

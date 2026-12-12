@@ -1,4 +1,10 @@
 /* PlanesList.module.css */
+.container{
+	display: flex;
+	justify-content: center;
+	align-items: center	;
+	flex-direction: column;
+}
 .list {
 	
 	margin-left: 10px;

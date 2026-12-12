@@ -135,7 +135,7 @@ export class App extends Component {
 			console.log("⚡users⚡", users)
 
 			//! Штучно затримуємо відображення результату на 2 секунди
-      await delay(5000);
+      await delay(2000);
 
 			this.setState({
 				aircrafts:filtredAircrafts,

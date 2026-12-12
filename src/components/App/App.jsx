@@ -66,6 +66,9 @@ console.log('++++++++++++++++++++++++++++++++++++++++++++++++++++')
 
 console.log('++++++++++++++++++++++++++++++++++++++++++++++++++++')
 
+
+//* ***** План переходу с localStorage на HTTP-запити с json-server *****
+
 //todo: [1] Підключення масиву об'єкті літаків з JSON-server
 //? [1.0] Створити нову властивість state.aircrafts, в якій ми будемо тримати не змінний масив всіх aircrafts 
 //? [1.1] Робимо запит на JSON-server в componentDidMount 
@@ -76,6 +79,11 @@ console.log('++++++++++++++++++++++++++++++++++++++++++++++++++++')
 //? * modelsSelectedScale:[]
 //? [1.4] Змінити логіки роботи scaleSelection (result)
 //? [1.5] Змінити логіки роботи scaleSelection (result)
+
+//todo: [2] Підключення users з JSON-server
+//? [1] Замінюємо значення users на пустий масив.
+//? [2] Створюємо запит в JSON-server usersAircrafts в componentDidMount з-за допомогою loadInitialData.
+
 
 //! Cтворює Promise для імітації затримки HTTP-запитів, який стане fulfilled через (ms) мс
 const delay = (ms) => new Promise(resolve => setTimeout(resolve, ms));
@@ -711,14 +719,14 @@ export class App extends Component {
 	//! скидання застосунку в початковий стан
 	initialState = () => {
 		this.setState({
-			aircraftsArray: aircrafts,
+			aircraftsArray: this.state.aircrafts,
 			aircraftTitle: 'Магазин моделей літаків та вертольотів',
 			activeButton: 'allButton',
 			bgColor: 'white',
 			inputSearchValue: '',
 			radioButtonValue: 'brief',
-			aircraftsArrAfterFiltration: aircrafts,
-			modelsSelectedScale: aircrafts,
+			aircraftsArrAfterFiltration: this.state.aircrafts,
+			modelsSelectedScale: this.state.aircrafts,
 			modelScale: "all"
 		})
 	}

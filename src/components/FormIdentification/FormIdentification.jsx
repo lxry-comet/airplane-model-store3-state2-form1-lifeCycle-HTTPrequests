@@ -1,4 +1,6 @@
 import { Component } from 'react'
+
+import { fetchUsersAircrafts } from '@/services'
 import css from './FormIdentification.module.css'
 
 const INITIAL_STATE = {
@@ -8,13 +10,27 @@ const INITIAL_STATE = {
 
 export class FormIdentification extends Component {
 	state = { ...INITIAL_STATE }
-
+	
 	//! Скидання state в початкове значення INITIAL_STATE
 	reset = () => {
 		this.setState({ ...INITIAL_STATE })
 	}
+//? Метод-обгортка для отримання даних за допомогою колбек функції fetchData (вже є в import)
+//? Метод отримуєння масив користувачів users з json-server: "http://localhost:3000/usersAircrafts"
 
-	handleSubmit = event => {
+loadData = async () => {
+		try{
+		const users = fetchUsersAircrafts()
+		return users;
+		}catch (error) {
+			console.log("❌", error);
+			this.setState({
+				error,
+			});
+		}
+	}
+
+	handleSubmit = async(event) => {
 		event.preventDefault()
 		const {
 			userEmail,
@@ -29,7 +45,8 @@ export class FormIdentification extends Component {
 		//? інакше дпти повідомлення: console.log(Користувач з таким E-mail: ${userEmail} відсутній☹️);
 
 		// const {users} = this.props
-		const users = JSON.parse(localStorage.getItem("users"))
+		// const users = JSON.parse(localStorage.getItem("users"))
+		const users = await this.loadData() //? відповідь на запит з JSON-SERVER
 		console.log("🔸👨‍👩‍👦‍👦Users: ", users)
 		const isEmail = users.some(user => user.userEmail === userEmail);
 		console.log("📩Такий Email є в db?:", isEmail);

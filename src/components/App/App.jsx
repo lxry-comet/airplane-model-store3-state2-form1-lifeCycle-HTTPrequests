@@ -122,7 +122,8 @@ export class App extends Component {
 		// users: JSON.parse(localStorage.getItem("users")) || [],
 		users: [], //?New
 		activeUser: null,
-		activeUserId: null, //! #️⃣🗣 індекс Активного (авторизованого) користувача
+		// activeUserId: null, //! #️⃣🗣 індекс Активного (авторизованого) користувача
+		activeUserId: JSON.parse(localStorage.getItem("activeUserId")) || null, //! #️⃣🗣 індекс Активного (авторизованого) користувача
 		modalType: "",  //! 🧾 індикатор типу модального вікна
 		error: null,
 		loader:false
@@ -174,7 +175,6 @@ export class App extends Component {
 
 		//* Ініціалізація users
 		const initialUsers = localStorage.getItem('users')
-
 		if (!initialUsers) {
 			localStorage.setItem('users', JSON.stringify([]))
 		}
@@ -189,7 +189,9 @@ export class App extends Component {
 				:
 				null
 		console.log("componentDidMount🗣_❗️❗️❗️Активний(авторизований) користувач:", activeUser)
-
+		
+		//!!! const activeUser = 
+		
 		//! Беремо users, шукаємо індекс елемента в якому властивість isActive має значення true 
 		const activeUserId =
 			users
@@ -650,7 +652,7 @@ export class App extends Component {
 	}
 
 	//! Вхід в обліковий запис
-	accountLogin = (userEmail) => {
+	accountLogin = (userEmail, users) => {
 		console.log("🙆‍♂️Вхід в обліковий запис: ", userEmail)
 
 		//! Необхідні дії:
@@ -661,20 +663,23 @@ export class App extends Component {
 		//* [4] - Знайти id(індекс) активного юзера 
 		//* [5] - Треба передати інформацію про activeUsers до localStorage і state
 		//* [6] - Додаємо в localStprage indecesSelectedModels з activeUser
+		//? Знайти id авторизованого користувача
 		//! [1]
-		const users = JSON.parse(localStorage.getItem("users"))
-		console.log("users ДО: ", users)
+		// const users = JSON.parse(localStorage.getItem("users"))
+		// console.log("users ДО: ", users)
 		//![2]
 		const activeUser = users.find(user => user.userEmail === userEmail)
 		console.log("activeUser: ", activeUser)
 		//![3]
-		activeUser.isActive = true
-		console.log("users ПІСЛЯ: ", users)
+		// activeUser.isActive = true
+		// console.log("users ПІСЛЯ: ", users)
 		//![4]
-		const activeUserId = users.findIndex(user => user.userEmail === userEmail)
+		// const activeUserId = users.findIndex(user => user.userEmail === userEmail)
+		const activeUserId = activeUser.id;
 		console.log("activeUserId: ", activeUserId)
 		//![5]
-		localStorage.setItem("users", JSON.stringify(users))
+		// localStorage.setItem("users", JSON.stringify(users))
+		localStorage.setItem("activeUserId", JSON.stringify(activeUserId))
 		//![6] - створюємо indicesSelectedModels з activeUser
 		const indicesSelectedModels = activeUser.indicesSelectedModels
 		this.setState({
@@ -684,7 +689,7 @@ export class App extends Component {
 			indicesSelectedModels
 		})
 		//![7]
-		localStorage.setItem("indicesSelectedModels", JSON.stringify(indicesSelectedModels))
+		// localStorage.setItem("indicesSelectedModels", JSON.stringify(indicesSelectedModels))
 		this.initialState()
 		this.windowSrollTo()
 	}

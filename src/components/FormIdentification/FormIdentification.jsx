@@ -67,7 +67,7 @@ loadData = async (fetchData) => {
 		} 
 		alert(`Вітаю Вас, ${user.userName} 😊 \nІдентифікація/Аутентифікація пройдена ✅`);
 
-		this.props.onAccountLogin(userEmail) //! Тут відбувається виклик функції з App accountLogin({ ...this.state })
+		this.props.onAccountLogin(userEmail, users) //! Тут відбувається виклик функції з App accountLogin({ ...this.state })
 		// form.reset();
 		this.reset() //! очищуємо поля всіх інпутів
 		this.props.onClose()

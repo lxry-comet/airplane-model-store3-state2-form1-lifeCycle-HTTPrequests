@@ -5,7 +5,8 @@ import { Component } from 'react'
 // https://fkhadra.github.io/react-toastify/introduction/
 import { toast } from 'react-toastify'; //! 02.Підлючення/виклик бібліотеки react-toastify
 
-
+import { fetchUsersAircrafts, fetchPokemon } from '@/services'
+import {generatesRandomNumber} from "@/utils/generatesRandomNumber"
 import css from './FormRegistration.module.css'
 
 const INITIAL_STATE = {
@@ -24,8 +25,18 @@ export class FormRegistration extends Component {
 	reset = () => {
 		this.setState({ ...INITIAL_STATE })
 	}
+	loadData = async (fetchData) => {
+		try{
+		return fetchData()
+		}catch (error) {
+			console.log("❌", error);
+			this.setState({
+				error,
+			});
+		}
+	}
 
-	handleSubmit = event => {
+	handleSubmit = async(event) => {
 		event.preventDefault()
 		const {
 			userName,
@@ -42,7 +53,8 @@ export class FormRegistration extends Component {
 		//! userEmail === this.props.users.userEmail
 		// console.log("🌐users: ", this.props.users[0].userEmail)
 		
-		const users =  JSON.parse(localStorage.getItem("users"))
+		// const users =  JSON.parse(localStorage.getItem("users"))
+		const users = await this.loadData(fetchUsersAircrafts) //? відповідь на запит з JSON-SERVER
 		console.log("🌐users: ", users)
 		const isEmaiNotlUniqueArr = users.filter(item => item.userEmail === userEmail);
 		console.log("🔸⚡🔸isEmaiNotlUniqueArr: ", isEmaiNotlUniqueArr); 
@@ -53,6 +65,14 @@ export class FormRegistration extends Component {
       console.log(`❗️Користувач з E-mail: ${userEmail} вже існує`);
 			return;
 		}
+		
+		//? Створюємо значення додаткових властивостей userAvatar і userNickName
+		const randomNumber = generatesRandomNumber(1, 1025);
+		console.log("randomNumber:", randomNumber)
+		const pokemon = await this.loadData(fetchPokemon(randomNumber))
+
+		console.log("pokemon", pokemon)
+
 		this.props.onSubmit({
 		 	userName,
 			userEmail,

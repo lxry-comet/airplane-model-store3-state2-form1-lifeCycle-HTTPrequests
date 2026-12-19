@@ -16,7 +16,7 @@ const ENDPOINT_USERS_AIRCRAFTS_TEST = "usersAircraftsTest"; //todo: тестов
 // const ENDPOINT_USERS_AIRCRAFTS_TEST = "usersAircraftsTest1"; //! ❌ викликає помилку 404
 
 //? Запит GET на "http://localhost:3000/aircrafts"
-export async function fetchAircrafts(name) {
+export async function fetchAircrafts() {
 const url = `${BASE_URL_AIRCRAFTS}${ENDPOINT_AIRCRAFTS}`;
   try {
     const response = await axios.get(url); 
@@ -43,7 +43,7 @@ const url = `${BASE_URL_AIRCRAFTS}${ENDPOINT_AIRCRAFTS}`;
 };
 
 //? Запит GET на "http://localhost:3000/usersAircrafts"
-export async function fetchUsersAircrafts(name) {
+export async function fetchUsersAircrafts() {
 const url = `${BASE_URL_AIRCRAFTS}${ENDPOINT_USERS_AIRCRAFTS}`;
   try {
     const response = await axios.get(url); 
@@ -65,6 +65,30 @@ const url = `${BASE_URL_AIRCRAFTS}${ENDPOINT_USERS_AIRCRAFTS}`;
     // console.log("🅰️🅰️xios==>❌error-GETaircrafts(Інша помилка)❌error.response:", error.response);
     // console.log("🅰️🅰️🅰️xios==>❌error-GETaircrafts(Інша помилка)❌error.response?.status:", error.response?.status);
     // console.log("🅰️🅰️🅰️xios==>❌error-GETaircrafts(Інша помилка)❌error.response?.data:", error.response?.data);
+    throw error;
+  };
+};
+
+//? Запит GET на "https://pokeapi.co/api/v2/pokemon/${name}"
+export async function fetchPokemon(name) {
+  // const name = 159
+  try {
+    const response = await axios.get(`https://pokeapi.co/api/v2/pokemon/${name}`);
+    console.log("🅰️xios==>✅response:", response);
+    return response.data;
+  } catch (error) {
+    //! Помилка: 404
+    if (error.response?.status === 404) {
+      console.log("🅰️xios==>❌error-404", error);
+      throw new Error(`Покемена з ім'ям «${name}» не існує`);
+    };
+    //! Помилка: 403
+    if (error.response?.status === 403) {
+      console.log("🅰️xios==>❌error-403:", error);
+      throw new Error(`Сталася синтаксична помилка при введенні імені «${name}»`);
+    };
+    //! Інша помилка
+    console.log("🅰️xios==>❌error-(інша помилка):", error);
     throw error;
   };
 };

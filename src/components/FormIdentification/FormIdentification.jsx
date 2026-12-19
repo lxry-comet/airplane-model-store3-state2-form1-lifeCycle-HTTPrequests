@@ -86,13 +86,6 @@ loadData = async (fetchData) => {
 			[name]: value
 		})
 	}
-	handleChangeCheckbox = event => {
-		const { checked } = event.currentTarget
-		console.log('checked: ', checked)
-		this.setState({
-			userLicence: checked
-		})
-	}
 	
 	render() {
 		const { userEmail, userPassword } = this.state

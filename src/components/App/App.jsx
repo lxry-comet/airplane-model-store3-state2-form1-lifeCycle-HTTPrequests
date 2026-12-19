@@ -133,7 +133,7 @@ export class App extends Component {
   //? Вся логіка початкового завантаження знаходитьсяу окремому методі: loadInitialData
   //? Робимо два HTTP-запита на json-server: "http://localhost:3000/aircrafts" і "http://localhost:3000/usersAircrafts"
 	loadInitialData = async () => {
-		this.setState({loader:true})
+		this.setState({loader:true, showModal:false})
 		try{
 		const [aircrafts, users] = await Promise.all([
 			fetchAircrafts(),
@@ -142,6 +142,10 @@ export class App extends Component {
 		const filtredAircrafts = aircraftsSort(aircrafts)
 			console.log("⚡aircrafts⚡", filtredAircrafts)
 			console.log("⚡users⚡", users)
+			console.log("⚡activeUserId: ", this.state.activeUserId)
+
+			const activeUser = users.find(user => user.id === this.state.activeUserId)
+			console.log("{} activeUser: ", activeUser)
 
 			//! Штучно затримуємо відображення результату на 2 секунди
       await delay(2000);
@@ -151,7 +155,8 @@ export class App extends Component {
 				aircraftsArray:filtredAircrafts, 
 				aircraftsArrAfterFiltration:filtredAircrafts, 
 				modelsSelectedScale:filtredAircrafts,
-
+				activeUser: activeUser || null,
+				showModal: !this.state.activeUserId,
 				users,
 				loader:false
 			})
@@ -174,39 +179,38 @@ export class App extends Component {
 		}
 
 		//* Ініціалізація users
-		const initialUsers = localStorage.getItem('users')
-		if (!initialUsers) {
-			localStorage.setItem('users', JSON.stringify([]))
-		}
-		const users = JSON.parse(initialUsers)
-		console.log("componentDidMount🗣_❗️users:", users)
+		// const initialUsers = localStorage.getItem('users')
+		// if (!initialUsers) {
+		// 	localStorage.setItem('users', JSON.stringify([]))
+		// }
+		// const users = JSON.parse(initialUsers)
+		// console.log("componentDidMount🗣_❗️users:", users)
 
 		//! Шукаємо активного користувача
-		const activeUser =
-			users
-				?
-				users.find(user => user.isActive === true)
-				:
-				null
-		console.log("componentDidMount🗣_❗️❗️❗️Активний(авторизований) користувач:", activeUser)
+		// const activeUser =
+		// 	users
+		// 		?
+		// 		users.find(user => user.isActive === true)
+		// 		:
+		// 		null
+		// console.log("componentDidMount🗣_❗️❗️❗️Активний(авторизований) користувач:", activeUser)
 		
-		//!!! const activeUser = 
 		
 		//! Беремо users, шукаємо індекс елемента в якому властивість isActive має значення true 
-		const activeUserId =
-			users
-				?
-				users.findIndex(user => user.isActive === true)
-				:
-				null
+		// const activeUserId =
+		// 	users
+		// 		?
+		// 		users.findIndex(user => user.isActive === true)
+		// 		:
+		// 		null
 
-		if (activeUser) {
-			this.setState({
-				activeUser,
-				activeUserId,
-				showModal: false
-			})
-		}
+		// if (activeUser) {
+		// 	this.setState({
+		// 		activeUser,
+		// 		// activeUserId,
+		// 		showModal: false
+		// 	})
+		// }
 		//! Робимо http запит для aircrafts
 		// setTimeout(() => {
 		// 		fetch("http://localhost:3000/aircrafts")

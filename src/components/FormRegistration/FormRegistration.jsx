@@ -27,7 +27,7 @@ export class FormRegistration extends Component {
 	}
 	loadData = async (fetchData) => {
 		try{
-		return fetchData()
+			return await fetchData()
 		}catch (error) {
 			console.log("❌", error);
 			this.setState({
@@ -69,7 +69,7 @@ export class FormRegistration extends Component {
 		//? Створюємо значення додаткових властивостей userAvatar і userNickName
 		const randomNumber = generatesRandomNumber(1, 1025);
 		console.log("randomNumber:", randomNumber)
-		const pokemon = await this.loadData(fetchPokemon(randomNumber))
+		const pokemon = await this.loadData(() => fetchPokemon(randomNumber))
 
 		console.log("pokemon", pokemon)
 

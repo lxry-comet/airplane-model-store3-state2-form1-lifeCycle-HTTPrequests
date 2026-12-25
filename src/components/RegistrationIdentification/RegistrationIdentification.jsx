@@ -17,7 +17,11 @@ export function RegistrationIdentification({
 		<div className={css.boxRegistrationIdentification}>
 			{activeUser
 				?
-				<h2 className={css.titleRegistrationIdentification}>Вітаю вас, <span className={css.titleUserRegistrationIdentification}>{activeUser.userName}</span></h2>
+				<h2 className={css.titleRegistrationIdentification}>Вітаю вас, 
+					<span className={css.titleUserRegistrationIdentification}>
+						{activeUser.userName}
+					</span>
+				</h2>
 				:
 				<h2 className={`${css.titleRegistrationIdentification} ${css.titleReminderRegistrationIdentification}`}>
 					<i>Для здійснення покупок необхідно увійти до свого акаунту ⇒</i>
@@ -48,11 +52,12 @@ export function RegistrationIdentification({
 				{activeUser &&
 					<>
 						<img
-							src={
-								activeUser.userAvatar 
-								? activeUser.userAvatar
-								: defaultImage
-							}
+							// src={
+							// 	activeUser.userAvatar 
+							// 	? activeUser.userAvatar
+							// 	: defaultImage
+							// }
+							src={activeUser.userAvatar ?? defaultImage}
 							alt="userAvatar"
 							style={{ width:80}}
 						/>

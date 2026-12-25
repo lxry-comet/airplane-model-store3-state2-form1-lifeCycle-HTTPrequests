@@ -2,6 +2,8 @@
 //! 1.Коли до них приходять нові props ✅
 //! 2.Коли змінюється state ✅
 
+import axios from 'axios';
+
 //* import '../../App.css'
 import '@/App.css'
 
@@ -639,11 +641,19 @@ export class App extends Component {
 		//* [1] Стягнути в змінну usersDb базу даних localStorage
 		//* [2] Додаємо користувача user до usersDb і кладемо цей результат в нову змінну newUsers
 		//* [3] Перезаписуємо поле users в LocalStorage новими данними з newUsers
-		const usersDb = JSON.parse(localStorage.getItem("users"))
-		console.log('usersDb: ', usersDb)
-		const newUsers = [...usersDb, user]
-		localStorage.setItem("users", JSON.stringify(newUsers))
-		this.setState({ users: newUsers, modalType: 'Login' })
+		// const usersDb = JSON.parse(localStorage.getItem("users"))
+		// console.log('usersDb: ', usersDb
+		// const newUsers = [...usersDb, user]
+		// localStorage.setItem("users", JSON.stringify(newUsers))
+		//? Додати user в базу даних яка знахордиться на JSON-Server (usersAircraftsTest)
+		
+		axios.post('http://localhost:3000/usersAircraftsTest', user);
+		
+		this.setState({ 
+			// users: newUsers, 
+			modalType: 'Login', 
+
+		})
 
 		// this.setState((prevState) => {	
 		// 	return {

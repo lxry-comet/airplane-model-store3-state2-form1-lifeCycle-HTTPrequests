@@ -73,14 +73,21 @@ export class FormRegistration extends Component {
 
 		console.log("pokemon", pokemon)
 
+		const userNickName = pokemon.name;
+		console.log("Pokemon Name: ", userNickName)
+
+		const userAvatar = pokemon.sprites.other['official-artwork'].front_default;
+		console.log("Pokemon avatar: ", userAvatar)
+
 		this.props.onSubmit({
 		 	userName,
 			userEmail,
 			userPassword,
 			userExperience,
 			userAge,
+			userNickName,
+			userAvatar,
 			indicesSelectedModels: [],
-			isActive: false
 		}) //! Тут відбувається виклик функції з AppComplexForm submitForm({ ...this.state })
 		// form.reset();
 		this.reset() //! очищуємо поля всіх інпутів

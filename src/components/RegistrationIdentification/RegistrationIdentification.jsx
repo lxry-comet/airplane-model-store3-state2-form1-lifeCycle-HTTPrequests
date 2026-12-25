@@ -1,14 +1,16 @@
 import React, { Component } from 'react'
 import css from './RegistrationIdentification.module.css'
-
+import defaultImage from './defaultPikachu.jpg'
+ 
 export function RegistrationIdentification({
 	activeUser,
 	onSignOut,
-	onClose
+	onClose,
 }) {
 
 	console.log('----------------------------------------------')
 	console.log("activeUser:", activeUser)
+	console.log("defaultImage: ",defaultImage)
 	console.log('______________________________________________')
 
 	return (
@@ -46,8 +48,13 @@ export function RegistrationIdentification({
 				{activeUser &&
 					<>
 						<img
-							src="./defaultPikachu.jpg"
+							src={
+								activeUser.userAvatar 
+								? activeUser.userAvatar
+								: defaultImage
+							}
 							alt="userAvatar"
+							style={{ width:80}}
 						/>
 						<button
 							className={`${css.buttonRegistrationIdentification} ${css.buttonSignOut}`}

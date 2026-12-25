@@ -83,3 +83,7 @@
 .buttonRegistrationIdentification.buttonSignOut:hover {
     background-color: #b71c1c;
 }
+.titleUserName{
+    color: #b71c1c;
+    text-transform: capitalize;
+}

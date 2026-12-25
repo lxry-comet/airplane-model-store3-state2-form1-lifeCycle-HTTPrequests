@@ -17,9 +17,15 @@ export function RegistrationIdentification({
 		<div className={css.boxRegistrationIdentification}>
 			{activeUser
 				?
-				<h2 className={css.titleRegistrationIdentification}>Вітаю вас, 
+				<h2 className={css.titleRegistrationIdentification}>Вітаю вас,&nbsp;
 					<span className={css.titleUserRegistrationIdentification}>
 						{activeUser.userName}
+					</span>
+					<span className={css.titleUserName}>
+						&nbsp;{
+							activeUser.userNickName 
+							? `(${activeUser.userNickName})` 
+							: ""}
 					</span>
 				</h2>
 				:

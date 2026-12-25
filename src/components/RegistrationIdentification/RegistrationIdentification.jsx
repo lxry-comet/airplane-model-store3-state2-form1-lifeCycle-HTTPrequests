@@ -1,10 +1,10 @@
 import React, { Component } from 'react'
 import css from './RegistrationIdentification.module.css'
 
-export function RegistrationIdentification({ 
-	activeUser, 
-	onSignOut, 
-	onClose 
+export function RegistrationIdentification({
+	activeUser,
+	onSignOut,
+	onClose
 }) {
 
 	console.log('----------------------------------------------')
@@ -13,15 +13,15 @@ export function RegistrationIdentification({
 
 	return (
 		<div className={css.boxRegistrationIdentification}>
-			{activeUser 
-				? 
+			{activeUser
+				?
 				<h2 className={css.titleRegistrationIdentification}>Вітаю вас, <span className={css.titleUserRegistrationIdentification}>{activeUser.userName}</span></h2>
 				:
 				<h2 className={`${css.titleRegistrationIdentification} ${css.titleReminderRegistrationIdentification}`}>
-          <i>Для здійснення покупок необхідно увійти до свого акаунту ⇒</i>
-        </h2>
+					<i>Для здійснення покупок необхідно увійти до свого акаунту ⇒</i>
+				</h2>
 			}
-			
+
 			<div className={css.buttonBoxRegistrationIdentification}>
 				{!activeUser &&
 					<>
@@ -44,13 +44,19 @@ export function RegistrationIdentification({
 				}
 
 				{activeUser &&
-					<button
-						className={`${css.buttonRegistrationIdentification} ${css.buttonSignOut}`}
-						type='button'
-						onClick={onSignOut}
+					<>
+						<img
+							src="./defaultPikachu.jpg"
+							alt="userAvatar"
+						/>
+						<button
+							className={`${css.buttonRegistrationIdentification} ${css.buttonSignOut}`}
+							type='button'
+							onClick={onSignOut}
 						>
-						SignOut
-					</button>
+							SignOut
+						</button>
+					</>
 				}
 			</div>
 		</div>

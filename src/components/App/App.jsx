@@ -236,10 +236,10 @@ export class App extends Component {
 		//todo: indicesSelectedModels
 		if (this.state.activeUser && prevState.indicesSelectedModels !== this.state.indicesSelectedModels) {
 			console.log("✅🖍 Перезаписуємо localStorage 'indicesSelectedModels_componentDidUpdate")
-			localStorage.setItem(
-				'indicesSelectedModels',
-				JSON.stringify(this.state.indicesSelectedModels)
-			)
+			// localStorage.setItem(
+			// 	'indicesSelectedModels',
+			// 	JSON.stringify(this.state.indicesSelectedModels)
+			// )
 			//!============================= так не буде працювати оновлення state ========================
 			// const activeUser = this.state.activeUser
 			// activeUser.indicesSelectedModels = this.state.indicesSelectedModels 
@@ -283,7 +283,7 @@ export class App extends Component {
 		if (prevState.users !== this.state.users) {
 			console.log("✅🖍✅🖍 Перезаписуємо localStorage 'users_componentDidUpdate")
 
-			localStorage.setItem("users", JSON.stringify(this.state.users))
+			// localStorage.setItem("users", JSON.stringify(this.state.users))
 		};
 	}
 
@@ -720,19 +720,22 @@ export class App extends Component {
 	signOut = () => {
 		console.log("⬇️Sign Out")
 		//* [1] - Отримати в змінну users масив користувачів в localStorage
-		const users = JSON.parse(localStorage.getItem("users"))
-
+		// const users = JSON.parse(localStorage.getItem("users"))
 		//* [2] - Серед масиву users треба знайти користувача за isActive = true.
-		const activeUser = users.find(user => user.isActive === true)
+		// const activeUser = users.find(user => user.isActive === true)
 		//* [3] - в масиві users змінити властивість активного користувача isActive: false
-		activeUser.isActive = false
+		// activeUser.isActive = false
 		//* [4] - В localStorage перезаписати users
-		localStorage.setItem("users", JSON.stringify(users))
+		// localStorage.setItem("users", JSON.stringify(users))
 		//* [5] - В localStorage видалити властивість indecesSelectedModels
-		localStorage.removeItem("indicesSelectedModels") //! видаляємо масив індексів обраних моделей активного (авторизованого) користувача
+		// localStorage.removeItem("indicesSelectedModels") //! видаляємо масив індексів обраних моделей активного (авторизованого) користувача
 		//* [6] - Змінити  властивості в state які і відповіають за роботу з users
+
+		//? Прибрати активного user з Local Storage
+		localStorage.removeItem("activeUserId")
+
 		this.setState({
-			users,
+			// users,
 			activeUser: null,
 			activeUserId: null,
 			indicesSelectedModels: [],

@@ -44,7 +44,7 @@ const url = `${BASE_URL_AIRCRAFTS}${ENDPOINT_AIRCRAFTS}`;
 
 //? Запит GET на "http://localhost:3000/usersAircrafts"
 export async function fetchUsersAircrafts() {
-const url = `${BASE_URL_AIRCRAFTS}${ENDPOINT_USERS_AIRCRAFTS}`;
+const url = `${BASE_URL_AIRCRAFTS}${ENDPOINT_USERS_AIRCRAFTS_TEST}`;
   try {
     const response = await axios.get(url); 
     console.log("🅰️xios==>✅response:", response);

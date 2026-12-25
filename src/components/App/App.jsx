@@ -2,14 +2,14 @@
 //! 1.Коли до них приходять нові props ✅
 //! 2.Коли змінюється state ✅
 
-import axios from 'axios';
+import axios from 'axios'
 
 //* import '../../App.css'
 import '@/App.css'
 
 // import aircrafts from '@/json/aircrafts.json'
 import { fetchAircrafts, fetchUsersAircrafts } from '@/services'
-import {aircraftsSort} from '@/utils'
+import { aircraftsSort } from '@/utils'
 
 import { Component } from 'react'
 
@@ -88,7 +88,7 @@ console.log('++++++++++++++++++++++++++++++++++++++++++++++++++++')
 
 
 //! Cтворює Promise для імітації затримки HTTP-запитів, який стане fulfilled через (ms) мс
-const delay = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+const delay = (ms) => new Promise(resolve => setTimeout(resolve, ms))
 
 export class App extends Component {
 	// ! План створення кошику:
@@ -128,20 +128,20 @@ export class App extends Component {
 		activeUserId: JSON.parse(localStorage.getItem("activeUserId")) || null, //! #️⃣🗣 індекс Активного (авторизованого) користувача
 		modalType: "",  //! 🧾 індикатор типу модального вікна
 		error: null,
-		loader:false
+		loader: false
 	}
 
 	//? ❗️ Для componentDidMount:
-  //? Вся логіка початкового завантаження знаходитьсяу окремому методі: loadInitialData
-  //? Робимо два HTTP-запита на json-server: "http://localhost:3000/aircrafts" і "http://localhost:3000/usersAircrafts"
+	//? Вся логіка початкового завантаження знаходитьсяу окремому методі: loadInitialData
+	//? Робимо два HTTP-запита на json-server: "http://localhost:3000/aircrafts" і "http://localhost:3000/usersAircrafts"
 	loadInitialData = async () => {
-		this.setState({loader:true, showModal:false})
-		try{
-		const [aircrafts, users] = await Promise.all([
-			fetchAircrafts(),
-			fetchUsersAircrafts(),
-		])
-		const filtredAircrafts = aircraftsSort(aircrafts)
+		this.setState({ loader: true, showModal: false })
+		try {
+			const [aircrafts, users] = await Promise.all([
+				fetchAircrafts(),
+				fetchUsersAircrafts(),
+			])
+			const filtredAircrafts = aircraftsSort(aircrafts)
 			console.log("⚡aircrafts⚡", filtredAircrafts)
 			console.log("⚡users⚡", users)
 			console.log("⚡activeUserId: ", this.state.activeUserId)
@@ -150,24 +150,24 @@ export class App extends Component {
 			console.log("{} activeUser: ", activeUser)
 
 			//! Штучно затримуємо відображення результату на 2 секунди
-      await delay(2000);
+			await delay(2000)
 
 			this.setState({
-				aircrafts:filtredAircrafts,
-				aircraftsArray:filtredAircrafts, 
-				aircraftsArrAfterFiltration:filtredAircrafts, 
-				modelsSelectedScale:filtredAircrafts,
+				aircrafts: filtredAircrafts,
+				aircraftsArray: filtredAircrafts,
+				aircraftsArrAfterFiltration: filtredAircrafts,
+				modelsSelectedScale: filtredAircrafts,
 				activeUser: activeUser || null,
 				showModal: !this.state.activeUserId,
 				users,
-				loader:false
+				loader: false
 			})
-		}catch (error) {
-      console.log("❌", error);
-      this.setState({
-        error, //todo: var.2
-      });
-    }
+		} catch (error) {
+			console.log("❌", error)
+			this.setState({
+				error, //todo: var.2
+			})
+		}
 	}
 	// * 2 При першому завантажені якщо нічого не має  у властивість стейту, то створюємо пустий масив який записуємо у LocalStorage
 	componentDidMount() {
@@ -196,8 +196,8 @@ export class App extends Component {
 		// 		:
 		// 		null
 		// console.log("componentDidMount🗣_❗️❗️❗️Активний(авторизований) користувач:", activeUser)
-		
-		
+
+
 		//! Беремо users, шукаємо індекс елемента в якому властивість isActive має значення true 
 		// const activeUserId =
 		// 	users
@@ -634,7 +634,7 @@ export class App extends Component {
 	};
 
 	//! Приймаємо об'ект з даних користувача з форми Реєстрації
-	submitForm = (user) => {
+	submitForm = async (user) => {
 		console.log("✅ SubmitForm: ", user)
 		// const {inputLogin, inputPassword} = data;
 		//? оновлюємо базу данних - localStorage поле users
@@ -646,14 +646,20 @@ export class App extends Component {
 		// const newUsers = [...usersDb, user]
 		// localStorage.setItem("users", JSON.stringify(newUsers))
 		//? Додати user в базу даних яка знахордиться на JSON-Server (usersAircraftsTest)
-		
-		axios.post('http://localhost:3000/usersAircraftsTest', user);
-		
-		this.setState({ 
-			// users: newUsers, 
-			modalType: 'Login', 
+		try {
+			await axios.post('http://localhost:3000/usersAircraftsTest', user)
+			//? Завантажити свіжу базу даних usersAircraftsTest
+			const respose = await axios.get('http://localhost:3000/usersAircraftsTest')
 
-		})
+			console.log("Свіженькі юзери: ", respose.data)
+			this.setState({
+				// users: newUsers, 
+				users: respose.data,
+				modalType: 'Login',
+			})
+		} catch (error) {
+      console.log('❌ Помилка запита users "http://localhost:3000/usersAircrafts":', error);
+    };
 
 		// this.setState((prevState) => {	
 		// 	return {
@@ -689,7 +695,7 @@ export class App extends Component {
 		// console.log("users ПІСЛЯ: ", users)
 		//![4]
 		// const activeUserId = users.findIndex(user => user.userEmail === userEmail)
-		const activeUserId = activeUser.id;
+		const activeUserId = activeUser.id
 		console.log("activeUserId: ", activeUserId)
 		//![5]
 		// localStorage.setItem("users", JSON.stringify(users))
@@ -875,7 +881,7 @@ export class App extends Component {
 
 		console.log("⚠️ Індикатор помилки:", error)
 
-		console.log("⏳ Індикатор завантаження (лоадер):", loader);
+		console.log("⏳ Індикатор завантаження (лоадер):", loader)
 
 		console.log("=========================================================")
 		return (

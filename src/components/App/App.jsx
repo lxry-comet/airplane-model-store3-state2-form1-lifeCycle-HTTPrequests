@@ -150,7 +150,7 @@ export class App extends Component {
 			console.log("{} activeUser: ", activeUser)
 
 			//! Штучно затримуємо відображення результату на 2 секунди
-			await delay(2000)
+			await delay(1000)
 
 			this.setState({
 				aircrafts: filtredAircrafts,
@@ -160,6 +160,7 @@ export class App extends Component {
 				activeUser: activeUser || null,
 				showModal: !this.state.activeUserId,
 				users,
+				indicesSelectedModels: activeUser ? activeUser.indicesSelectedModels : [],
 				loader: false
 			})
 		} catch (error) {
@@ -173,13 +174,14 @@ export class App extends Component {
 	componentDidMount() {
 		console.log('Спрацював componentDidMount')
 		//*Ініціалізація indicesSelectedModels
-		const inicialIndicesSelectedModels = JSON.parse(localStorage.getItem('indicesSelectedModels'))
-		if (inicialIndicesSelectedModels) {
-			this.setState({
-				indicesSelectedModels: inicialIndicesSelectedModels
-			})
-		}
-
+		// const inicialIndicesSelectedModels = JSON.parse(localStorage.getItem('indicesSelectedModels'))
+		// console.log("inicialIndicesSelectedModels: ",inicialIndicesSelectedModels)
+		// if (inicialIndicesSelectedModels) {
+		// 	this.setState({
+		// 		indicesSelectedModels: inicialIndicesSelectedModels
+		// 	})
+		// }
+		
 		//* Ініціалізація users
 		// const initialUsers = localStorage.getItem('users')
 		// if (!initialUsers) {
@@ -387,9 +389,11 @@ export class App extends Component {
 		})
 	}
 	getActiveId = id => {
+		console.log("aircraftId",id)
 		this.setState({
 			aircraftId: id
 		})
+		
 		if (this.state.indicesSelectedModels.includes(id)) {
 			//! 1 Масив this.state.indicesSelectedModels
 			//! 2 Індекс - id

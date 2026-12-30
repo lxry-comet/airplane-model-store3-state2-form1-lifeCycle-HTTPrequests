@@ -8,7 +8,7 @@ import axios from 'axios'
 import '@/App.css'
 
 // import aircrafts from '@/json/aircrafts.json'
-import { fetchAircrafts, fetchUsersAircrafts } from '@/services'
+import { fetchAircrafts, fetchUsersAircrafts, updateUserSelectedModels } from '@/services'
 import { aircraftsSort } from '@/utils'
 
 import { Component } from 'react'
@@ -182,7 +182,7 @@ export class App extends Component {
 		// 		indicesSelectedModels: inicialIndicesSelectedModels
 		// 	})
 		// }
-		
+
 		//* Ініціалізація users
 		// const initialUsers = localStorage.getItem('users')
 		// if (!initialUsers) {
@@ -233,16 +233,41 @@ export class App extends Component {
 	}
 
 	// * 3 При будь яких змінах властивості selectedButtonIdx, записуємо selectedButtonIdx у LocalStorage
+//? ❗️ Для componentDidUpdate:
+  //? Логіка запиту на http://localhost:3000/usersAircrafts/id для зміни indicesSelectedModels знаходитьсяу окремому методі
+  updateUserInDatabase = async () => {
+    const { activeUser, indicesSelectedModels } = this.state;
+    try {
+      await updateUserSelectedModels(activeUser?.id, indicesSelectedModels);
+      console.log("✅indicesSelectedModels успішно оновлено!:", indicesSelectedModels);
+    } catch (error) {
+      console.error("❌ Помилка оновлення користувача:", error);
+    };
+  };
 
 	componentDidUpdate(prevProps, prevState) {
 		console.log('Спрацював componentDidUpdate')
 		//todo: indicesSelectedModels
 		if (this.state.activeUser && prevState.indicesSelectedModels !== this.state.indicesSelectedModels) {
-			console.log("✅🖍 Перезаписуємо localStorage 'indicesSelectedModels_componentDidUpdate")
+			// console.log("✅🖍 Перезаписуємо localStorage 'indicesSelectedModels_componentDidUpdate")
+			console.log('✅🖍 componentDidUpdate_Перезаписуємо indicesSelectedModels в "http://localhost:3000/usersAircrafts/userId"')
 			// localStorage.setItem(
 			// 	'indicesSelectedModels',
 			// 	JSON.stringify(this.state.indicesSelectedModels)
 			// )
+			//? indicesSelectedModels
+			// const { indicesSelectedModels } = this.state.indicesSelectedModels
+			// try {
+			// 	console.log("📕📕📕Робимо запит на: ", `http://localhost:3000/usersAircraftsTest/${this.state.activeUserId}`)
+			// 	axios.patch(
+			// 		`http://localhost:3000/usersAircraftsTest/${this.state.activeUserId}`,
+			// 		{
+			// 			indicesSelectedModels
+			// 		});
+			// } catch(error){
+			// 	console.log('❌ Помилка запиcу indicesSelectedModels "http://localhost:3000/usersAircraftsTest":', error)
+			// }
+			this.updateUserInDatabase()
 			//!============================= так не буде працювати оновлення state ========================
 			// const activeUser = this.state.activeUser
 			// activeUser.indicesSelectedModels = this.state.indicesSelectedModels 
@@ -276,6 +301,8 @@ export class App extends Component {
 			// 	users,
 			// 	activeUser
 			// })
+
+
 		}
 
 		//todo: users
@@ -391,11 +418,11 @@ export class App extends Component {
 		})
 	}
 	getActiveId = id => {
-		console.log("aircraftId",id)
+		console.log("aircraftId", id)
 		this.setState({
 			aircraftId: id
 		})
-		
+
 		if (this.state.indicesSelectedModels.includes(id)) {
 			//! 1 Масив this.state.indicesSelectedModels
 			//! 2 Індекс - id
@@ -664,8 +691,8 @@ export class App extends Component {
 				modalType: 'Login',
 			})
 		} catch (error) {
-      console.log('❌ Помилка запита users "http://localhost:3000/usersAircrafts":', error);
-    };
+			console.log('❌ Помилка запита users "http://localhost:3000/usersAircrafts":', error)
+		};
 
 		// this.setState((prevState) => {	
 		// 	return {

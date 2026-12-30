@@ -68,6 +68,12 @@ const url = `${BASE_URL_AIRCRAFTS}${ENDPOINT_USERS_AIRCRAFTS_TEST}`;
     throw error;
   };
 };
+//? Запит PATCH на "http://localhost:3000/usersAircrafts/userId"
+export async function updateUserSelectedModels(userId, indicesSelectedModels) {
+  const url = `${BASE_URL_AIRCRAFTS}${ENDPOINT_USERS_AIRCRAFTS_TEST}/${userId}`; //todo: тестова DB для налаштування логіки запитів
+  const response = await axios.patch(url, { indicesSelectedModels });
+    return response.data;
+}
 
 //? Запит GET на "https://pokeapi.co/api/v2/pokemon/${name}"
 export async function fetchPokemon(name) {

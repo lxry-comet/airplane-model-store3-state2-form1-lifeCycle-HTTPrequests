@@ -71,8 +71,19 @@ const url = `${BASE_URL_AIRCRAFTS}${ENDPOINT_USERS_AIRCRAFTS_TEST}`;
 //? Запит PATCH на "http://localhost:3000/usersAircrafts/userId"
 export async function updateUserSelectedModels(userId, indicesSelectedModels) {
   const url = `${BASE_URL_AIRCRAFTS}${ENDPOINT_USERS_AIRCRAFTS_TEST}/${userId}`; //todo: тестова DB для налаштування логіки запитів
-  const response = await axios.patch(url, { indicesSelectedModels });
+  // const response = await axios.patch(url, { indicesSelectedModels });
+  //   return response.data;
+  try{
+    const response = await axios.patch(url, { indicesSelectedModels });
     return response.data;
+  }catch (error) {
+    //! Помилка: Інша помилка
+    console.log("🅰️xios==>❌error-PATCHusersAircrafts/userId(Інша помилка):", error);
+    // console.log("🅰️🅰️xios==>❌error-PATCHusersAircrafts/userId(Інша помилка)❌error.response:", error.response);
+    // console.log("🅰️🅰️🅰️xios==>❌error-PATCHusersAircrafts/userId(Інша помилка)❌error.response?.status:", error.response?.status);
+    // console.log("🅰️🅰️🅰️xios==>❌error-PATCHusersAircrafts/userId/userId(Інша помилка)❌error.response?.data:", error.response?.data);
+    throw error;
+  };
 }
 
 //? Запит GET на "https://pokeapi.co/api/v2/pokemon/${name}"

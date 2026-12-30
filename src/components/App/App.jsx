@@ -8,7 +8,13 @@ import axios from 'axios'
 import '@/App.css'
 
 // import aircrafts from '@/json/aircrafts.json'
-import { fetchAircrafts, fetchUsersAircrafts, updateUserSelectedModels } from '@/services'
+import { 
+	fetchAircrafts, 
+	fetchUsersAircrafts, 
+	updateUserSelectedModels,
+	updateUserInDatabase
+} from '@/services'
+
 import { aircraftsSort } from '@/utils'
 
 import { Component } from 'react'
@@ -235,16 +241,16 @@ export class App extends Component {
 	// * 3 При будь яких змінах властивості selectedButtonIdx, записуємо selectedButtonIdx у LocalStorage
 //? ❗️ Для componentDidUpdate:
   //? Логіка запиту на http://localhost:3000/usersAircrafts/id для зміни indicesSelectedModels знаходитьсяу окремому методі
-  updateUserInDatabase = async () => {
-    const { activeUser, indicesSelectedModels } = this.state;
-    try {
-      await updateUserSelectedModels(activeUser?.id, indicesSelectedModels);
-      console.log("✅indicesSelectedModels успішно оновлено!:", indicesSelectedModels);
-    } catch (error) {
-      console.error("❌ Помилка оновлення користувача:", error);
-    };
-  };
-
+  // updateUserInDatabase = async () => {
+  //   const { activeUser, indicesSelectedModels } = this.state;
+  //   try {
+  //     await updateUserSelectedModels(activeUser?.id, indicesSelectedModels);
+  //     console.log("✅indicesSelectedModels успішно оновлено!:", indicesSelectedModels);
+  //   } catch (error) {
+  //     console.error("❌ Помилка оновлення користувача:", error);
+  //   };
+  // };
+	
 	componentDidUpdate(prevProps, prevState) {
 		console.log('Спрацював componentDidUpdate')
 		//todo: indicesSelectedModels
@@ -267,7 +273,8 @@ export class App extends Component {
 			// } catch(error){
 			// 	console.log('❌ Помилка запиcу indicesSelectedModels "http://localhost:3000/usersAircraftsTest":', error)
 			// }
-			this.updateUserInDatabase()
+			// this.updateUserInDatabase()
+			updateUserInDatabase(this.state.activeUser, this.state.indicesSelectedModels, updateUserSelectedModels); //? імпортуємо updateUserInDatabase з "@/services/aircraftsLoadData.js"
 			//!============================= так не буде працювати оновлення state ========================
 			// const activeUser = this.state.activeUser
 			// activeUser.indicesSelectedModels = this.state.indicesSelectedModels 

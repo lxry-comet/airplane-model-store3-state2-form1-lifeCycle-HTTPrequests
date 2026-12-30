@@ -149,6 +149,7 @@ export class App extends Component {
 			const activeUser = users.find(user => user.id === this.state.activeUserId)
 			console.log("{} activeUser: ", activeUser)
 
+			console.log("⚡⚡users⚡⚡", users)
 			//! Штучно затримуємо відображення результату на 2 секунди
 			await delay(1000)
 
@@ -249,8 +250,8 @@ export class App extends Component {
 			//!============================= так не буде працювати оновлення state ========================
 
 
-			const activeUser = { ... this.state.activeUser, indicesSelectedModels: this.state.indicesSelectedModels }
-			console.log('📕 activeUser', this.state.activeUser)
+			// const activeUser = { ... this.state.activeUser, indicesSelectedModels: this.state.indicesSelectedModels }
+			// console.log('📕 activeUser', this.state.activeUser)
 
 
 			//! Відшукати індекс активного користувача
@@ -261,19 +262,20 @@ export class App extends Component {
 			// console.log('📕📕 індекс активного користувача', indexActiveUser)
 			// users[indexActiveUser].indicesSelectedModels =  this.state.indicesSelectedModels 
 			//!============================= так не буде працювати оновлення state ========================
+			// console.log("✅ prevState.users", prevState.users)
 
-			const users = prevState.users.map(
-				(user, index) =>
-					index === this.state.activeUserId
-						? activeUser
-						: user
-			)
-			console.log('📕📕📕 Змінені users', users)
+			// const users = prevState.users.map(
+			// 	(user, index) =>
+			// 		index === this.state.activeUserId
+			// 			? activeUser
+			// 			: user
+			// )
+			// console.log('📕📕📕 Змінені users', users)
 
-			this.setState({
-				users,
-				activeUser
-			})
+			// this.setState({
+			// 	users,
+			// 	activeUser
+			// })
 		}
 
 		//todo: users
